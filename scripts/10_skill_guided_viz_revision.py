@@ -325,40 +325,61 @@ def plot_theme_network(df: pd.DataFrame) -> pd.DataFrame:
     ).sort_values("cooccurrence", ascending=False)
     edge_df.to_csv(TABLE_DIR / "skill_theme_network_edges.csv", index=False)
 
-    n = len(themes)
-    angles = np.linspace(0, 2 * math.pi, n, endpoint=False) + math.pi / 6
-    pos = {theme: (math.cos(a), math.sin(a)) for theme, a in zip(themes, angles)}
-    fig, ax = plt.subplots(figsize=(4.4, 4.35))
+    pos = {
+        "loss_of_intimacy_or_personality": (0.0, 1.10),
+        "filtering_and_censorship": (1.08, 0.42),
+        "workaround_discussion": (1.00, -0.68),
+        "migration_or_platform_switching": (0.0, -1.08),
+        "update_related_grief": (-1.08, -0.42),
+        "memory_and_continuity": (-1.08, 0.42),
+    }
+    fig, ax = plt.subplots(figsize=(6.9, 3.35))
     max_edge = max(edges.values()) if edges else 1
-    top_edges = set(edge_df.head(7).apply(lambda r: tuple(sorted((r["theme_a"], r["theme_b"]))), axis=1))
+    top_edges = set(edge_df.head(8).apply(lambda r: tuple(sorted((r["theme_a"], r["theme_b"]))), axis=1))
     for (a, b), c in edges.items():
         x1, y1 = pos[a]
         x2, y2 = pos[b]
-        ax.plot([x1, x2], [y1, y2], color="#7A7A7A", lw=0.4 + 4.5 * c / max_edge, alpha=0.35)
-        if tuple(sorted((a, b))) in top_edges:
-            ax.text(
-                (x1 + x2) / 2,
-                (y1 + y2) / 2,
-                str(c),
-                fontsize=7,
-                ha="center",
-                va="center",
-                bbox={"boxstyle": "round,pad=0.12", "fc": "white", "ec": "none", "alpha": 0.8},
-            )
+        is_top = tuple(sorted((a, b))) in top_edges
+        ax.plot(
+            [x1, x2],
+            [y1, y2],
+            color="#585858" if is_top else "#B8B8B8",
+            lw=0.35 + 4.2 * c / max_edge,
+            alpha=0.42 if is_top else 0.18,
+            zorder=1,
+        )
     max_count = max(counts.values()) if counts else 1
     colors = [PALETTE["blue"], PALETTE["orange"], PALETTE["teal"], PALETTE["red"], PALETTE["purple"], PALETTE["cyan"]]
+    label_pos = {
+        "loss_of_intimacy_or_personality": (-0.44, 1.21, "right"),
+        "filtering_and_censorship": (1.02, 0.80, "center"),
+        "workaround_discussion": (1.02, -1.00, "center"),
+        "migration_or_platform_switching": (0.0, -1.49, "center"),
+        "update_related_grief": (-1.34, -0.77, "right"),
+        "memory_and_continuity": (-1.34, 0.75, "right"),
+    }
     for idx, theme in enumerate(themes):
         x, y = pos[theme]
-        size = 550 + 2200 * counts[theme] / max_count
+        size = 430 + 1500 * counts[theme] / max_count
         ax.scatter([x], [y], s=size, color=colors[idx], edgecolor="white", linewidth=1.2, zorder=3)
-        ax.text(x, y, str(counts[theme]), ha="center", va="center", color="white", fontsize=9, weight="bold")
-        label_x, label_y = 1.24 * x, 1.24 * y
-        wrapped = "\n".join(textwrap.wrap(THEME_LABELS[theme].replace("\n", " "), width=14))
-        ax.text(label_x, label_y, wrapped, ha="center", va="center", fontsize=7)
+        ax.text(x, y, str(counts[theme]), ha="center", va="center", color="white", fontsize=9, weight="bold", zorder=4)
+        label_x, label_y, ha = label_pos[theme]
+        wrapped = "\n".join(textwrap.wrap(THEME_LABELS[theme].replace("\n", " "), width=13))
+        ax.text(label_x, label_y, wrapped, ha=ha, va="center", fontsize=7.2, zorder=5)
+
+    ax.text(1.86, 1.25, "Strongest co-occurrences", fontsize=8.2, weight="bold", ha="left", va="top")
+    for row_idx, (_, row) in enumerate(edge_df.head(7).iterrows()):
+        y = 1.04 - row_idx * 0.255
+        a = THEME_LABELS[row["theme_a"]].replace("\n", " ")
+        b = THEME_LABELS[row["theme_b"]].replace("\n", " ")
+        line = textwrap.fill(f"{a} + {b}", width=28)
+        ax.text(1.86, y, line, fontsize=6.5, ha="left", va="top")
+        ax.text(3.34, y, str(int(row["cooccurrence"])), fontsize=7.0, ha="right", va="top", weight="bold")
+    ax.plot([1.70, 1.70], [-1.22, 1.28], color="#DDDDDD", lw=0.8)
     ax.set_title("Theme Co-occurrence Network", fontsize=10, weight="bold")
     ax.set_axis_off()
-    ax.set_xlim(-1.55, 1.55)
-    ax.set_ylim(-1.45, 1.45)
+    ax.set_xlim(-1.66, 3.42)
+    ax.set_ylim(-1.62, 1.42)
     save_all(fig, "skill_theme_cooccurrence_network.png")
     return edge_df
 

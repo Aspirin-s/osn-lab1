@@ -1,6 +1,7 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.5.22)  22 MAY 2026 12:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.5.22)  23 MAY 2026 13:20
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **./main.tex
 (main.tex
@@ -133,6 +134,9 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
+Package: placeins 2005/04/18  v 2.2
 )
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2026-04-24 v7.01q Hypertext links for LaTeX
@@ -278,7 +282,7 @@ Package caption Info: Standard document class detected.
 \c@continuedfloat=\count303
 Package caption Info: hyperref package is loaded.
 )
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 38
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 43
 .
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
@@ -291,24 +295,24 @@ File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 38.
-LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -367,7 +371,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 38.
+Package hyperref Info: Link coloring OFF on input line 43.
  (main.out) (main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
@@ -377,100 +381,64 @@ Package caption Info: End \AtBeginDocument code.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
  [1{C:/Users/HP/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/HP/A
 ppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-Underfull \hbox (badness 4779) in paragraph at lines 73--74
-[]\T1/ptm/m/n/10 The tar-get sub-red-dits were r/CharacterAI, r/replika,
- []
-
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 81.
+(Font)              <7> on input line 90.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 81.
-<figures/deep_dataset_pipeline_funnel.png, id=75, 563.706pt x 260.172pt>
+(Font)              <5> on input line 90.
+<figures/deep_dataset_pipeline_funnel.png, id=59, 563.706pt x 260.172pt>
 File: figures/deep_dataset_pipeline_funnel.png Graphic file (type png)
 <use figures/deep_dataset_pipeline_funnel.png>
 Package pdftex.def Info: figures/deep_dataset_pipeline_funnel.png  used on inpu
-t line 97.
+t line 106.
 (pdftex.def)             Requested size: 242.82724pt x 112.07423pt.
-
-Underfull \hbox (badness 1014) in paragraph at lines 108--109
-\T1/ptm/m/n/10 across com-mu-ni-ties. r/MyBoyfriendIsAI con-tributed 38
- []
-
-<figures/skill_claim_evidence_matrix.png, id=81, 494.0859pt x 193.4427pt>
+<figures/skill_claim_evidence_matrix.png, id=64, 494.0859pt x 193.4427pt>
 File: figures/skill_claim_evidence_matrix.png Graphic file (type png)
 <use figures/skill_claim_evidence_matrix.png>
 Package pdftex.def Info: figures/skill_claim_evidence_matrix.png  used on input
- line 118.
+ line 125.
 (pdftex.def)             Requested size: 485.65779pt x 190.15106pt.
-<figures/skill_theme_cooccurrence_network.png, id=84, 260.8947pt x 269.0853pt>
-File: figures/skill_theme_cooccurrence_network.png Graphic file (type png)
-<use figures/skill_theme_cooccurrence_network.png>
-Package pdftex.def Info: figures/skill_theme_cooccurrence_network.png  used on 
-input line 133.
-(pdftex.def)             Requested size: 242.82724pt x 250.45203pt.
-[2 <./figures/deep_dataset_pipeline_funnel.png>]
-<figures/skill_community_theme_emotion_triptych.png, id=98, 503.481pt x 248.127
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [2 <./figures/deep_dataset_pipeline_funnel.png>]
+<figures/skill_theme_cooccurrence_network_1.png, id=79, 1258.7025pt x 1258.7025
+pt>
+File: figures/skill_theme_cooccurrence_network_1.png Graphic file (type png)
+<use figures/skill_theme_cooccurrence_network_1.png>
+Package pdftex.def Info: figures/skill_theme_cooccurrence_network_1.png  used o
+n input line 142.
+(pdftex.def)             Requested size: 242.82724pt x 242.82434pt.
+<figures/skill_community_theme_emotion_triptych.png, id=80, 503.481pt x 248.127
 pt>
 File: figures/skill_community_theme_emotion_triptych.png Graphic file (type png
 )
 <use figures/skill_community_theme_emotion_triptych.png>
 Package pdftex.def Info: figures/skill_community_theme_emotion_triptych.png  us
-ed on input line 148.
+ed on input line 149.
 (pdftex.def)             Requested size: 485.65779pt x 239.34637pt.
-
-Underfull \hbox (badness 1442) in paragraph at lines 155--156
-[]\T1/ptm/m/n/10 Figure []4[] shows why the dataset should not be col-
- []
-
-
-Underfull \hbox (badness 1264) in paragraph at lines 155--156
-\T1/ptm/m/n/10 lapsed into one generic ``AI com-pan-ion user'' cat-e-gory.
- []
-
-
-Underfull \hbox (badness 1052) in paragraph at lines 155--156
-\T1/ptm/m/n/10 r/CharacterAI has a filter-centered pro-file: fil-ter-ing and
- []
-
-
-Underfull \hbox (badness 1383) in paragraph at lines 155--156
-\T1/ptm/m/n/10 cen-sor-ship is its largest pri-mary theme. r/replika and
- []
-
-
-Underfull \hbox (badness 2073) in paragraph at lines 155--156
-\T1/ptm/m/n/10 r/MyBoyfriendIsAI show stronger relationship-continuity
- []
-
-
-Underfull \hbox (badness 3803) in paragraph at lines 155--156
-\T1/ptm/m/n/10 pro-files, with more up-date grief, in-ti-macy loss, and
- []
+ [3 <./figures/skill_claim_evidence_matrix.png> <./figures/skill_theme_cooccurr
+ence_network_1.png (PNG copy)>]
+Underfull \vbox (badness 8038) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [3 <./figures/skill_claim_evidence_matrix.png>]
-<figures/skill_temporal_claim_bursts.png, id=107, 426.1521pt x 225.4824pt>
+ [4 <./figures/skill_community_theme_emotion_triptych.png>]
+<figures/skill_temporal_claim_bursts.png, id=98, 426.1521pt x 225.4824pt>
 File: figures/skill_temporal_claim_bursts.png Graphic file (type png)
 <use figures/skill_temporal_claim_bursts.png>
 Package pdftex.def Info: figures/skill_temporal_claim_bursts.png  used on input
- line 179.
+ line 176.
 (pdftex.def)             Requested size: 242.82724pt x 128.485pt.
-
-Underfull \hbox (badness 3895) in paragraph at lines 210--210
-[]\T1/ptm/b/n/10 Safety and Pri-vacy De-sign Re-quire Re-la-tional
- []
-
-[4 <./figures/skill_theme_cooccurrence_network.png>] (main.bbl
+ (main.bbl
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <8> on input line 26.
 LaTeX Font Info:    External font `cmex10' loaded for size
@@ -498,29 +466,30 @@ Underfull \hbox (badness 10000) in paragraph at lines 35--38
 sed:
  []
 
-) [5 <./figures/skill_community_theme_emotion_triptych.png> <./figures/skill_te
-mporal_claim_bursts.png>] (main.aux)
+[5 <./figures/skill_temporal_claim_bursts.png>]) [6
+
+] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4D3F655DBD656273202BFE3E3610CDF2;3035.
+(rerunfilecheck)             Checksum: 27CC841FB4C5E1C8D47978C563CA0AF9;2186.
  ) 
 Here is how much of TeX's memory you used:
- 11352 strings out of 467691
- 182545 string characters out of 5416439
- 618614 words of memory out of 5000000
- 40256 multiletter control sequences out of 15000+600000
+ 11375 strings out of 467691
+ 183163 string characters out of 5416439
+ 620883 words of memory out of 5000000
+ 40278 multiletter control sequences out of 15000+600000
  661391 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,10n,79p,716b,443s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,10n,79p,898b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><
 C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/
 Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (5 pages, 535203 bytes).
+Output written on main.pdf (6 pages, 1449081 bytes).
 PDF statistics:
- 157 PDF objects out of 1000 (max. 8388607)
- 35 named destinations out of 1000 (max. 500000)
- 138 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 145 PDF objects out of 1000 (max. 8388607)
+ 32 named destinations out of 1000 (max. 500000)
+ 106 words of extra memory for PDF output out of 10000 (max. 10000000)
 
