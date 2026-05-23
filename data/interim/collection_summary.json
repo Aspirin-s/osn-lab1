@@ -1,0 +1,60 @@
+{
+  "collected_at": "2026-05-16T05:48:14.768049+00:00",
+  "config": {
+    "research_question": "How does the security review mechanism influence interactions between users and AI companions?",
+    "supplementary_question": "What negative emotions do AI companion updates trigger among users?",
+    "api_base_url": "https://arctic-shift.photon-reddit.com",
+    "after": "2023-01-01",
+    "before": "2026-05-16",
+    "limit_per_query": 100,
+    "comment_limit_per_query": 15,
+    "request_timeout_seconds": 18,
+    "request_delay_seconds": 0.05,
+    "source_types": [
+      "post"
+    ],
+    "subreddits": [
+      "CharacterAI",
+      "replika",
+      "MyBoyfriendIsAI",
+      "KindroidAI",
+      "NomiAI"
+    ],
+    "keywords": [
+      "filter",
+      "censorship",
+      "censored",
+      "guideline",
+      "safety",
+      "NSFW",
+      "update",
+      "changed",
+      "memory",
+      "personality",
+      "cold",
+      "distant",
+      "lobotomized",
+      "breakup",
+      "alternative",
+      "switch"
+    ]
+  },
+  "total_unique_records": 5067,
+  "post_records": 5067,
+  "comment_records": 0,
+  "failed_tasks": 2,
+  "errors": [
+    {
+      "source_type": "post",
+      "subreddit": "replika",
+      "keyword": "update",
+      "error": "request failed after 3 retries: 429 Client Error: Too Many Requests for url: https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=replika&after=2023-01-01&before=2026-05-16&limit=100&sort=desc&query=update"
+    },
+    {
+      "source_type": "post",
+      "subreddit": "replika",
+      "keyword": "changed",
+      "error": "request failed after 3 retries: 429 Client Error: Too Many Requests for url: https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=replika&after=2023-01-01&before=2026-05-16&limit=100&sort=desc&query=changed"
+    }
+  ]
+}

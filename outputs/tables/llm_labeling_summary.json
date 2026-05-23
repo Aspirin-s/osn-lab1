@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-05-18T11:20:57.152447+00:00",
+  "input": "D:\\Codefield\\osn\\lab1\\data\\processed\\final_review_dataset_150.csv",
+  "output": "D:\\Codefield\\osn\\lab1\\data\\processed\\final_review_dataset_150_llm_labeled.csv",
+  "model": "deepseek-v4-flash",
+  "api_url": "https://api.deepseek.com/chat/completions",
+  "records_requested": 150,
+  "records_completed": 150,
+  "records_failed": 0,
+  "failures": [],
+  "usage_totals": {
+    "prompt_tokens": 277251,
+    "completion_tokens": 19975,
+    "total_tokens": 297226,
+    "prompt_cache_hit_tokens": 94080,
+    "prompt_cache_miss_tokens": 183171
+  },
+  "prompt_file": "D:\\Codefield\\osn\\lab1\\prompts\\llm_labeling_prompt.md",
+  "api_key_source": "DEEPSEEK_API_KEY environment variable"
+}

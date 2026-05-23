@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-05-16T05:48:54.710835+00:00",
+  "valid_records": 3742,
+  "subreddits": [
+    {
+      "subreddit": "CharacterAI",
+      "records": 939
+    },
+    {
+      "subreddit": "replika",
+      "records": 780
+    },
+    {
+      "subreddit": "MyBoyfriendIsAI",
+      "records": 696
+    },
+    {
+      "subreddit": "NomiAI",
+      "records": 685
+    },
+    {
+      "subreddit": "KindroidAI",
+      "records": 642
+    }
+  ],
+  "source_types": [
+    {
+      "source_type": "post",
+      "records": 3742
+    }
+  ],
+  "themes": [
+    {
+      "theme": "migration_or_platform_switching",
+      "records": 2323,
+      "share": 0.6207910208444682
+    },
+    {
+      "theme": "loss_of_intimacy_or_personality",
+      "records": 2090,
+      "share": 0.5585248530197755
+    },
+    {
+      "theme": "update_related_grief",
+      "records": 1658,
+      "share": 0.44307856761090325
+    },
+    {
+      "theme": "filtering_and_censorship",
+      "records": 1360,
+      "share": 0.3634420096205238
+    },
+    {
+      "theme": "memory_and_continuity",
+      "records": 1262,
+      "share": 0.3372528059861037
+    },
+    {
+      "theme": "workaround_discussion",
+      "records": 681,
+      "share": 0.1819882415820417
+    }
+  ],
+  "top_keywords": [
+    {
+      "keyword": "companion",
+      "count": 1590
+    },
+    {
+      "keyword": "memory",
+      "count": 1329
+    },
+    {
+      "keyword": "update",
+      "count": 1257
+    },
+    {
+      "keyword": "relationship",
+      "count": 1124
+    },
+    {
+      "keyword": "personality",
+      "count": 917
+    },
+    {
+      "keyword": "filter",
+      "count": 744
+    },
+    {
+      "keyword": "switch",
+      "count": 675
+    },
+    {
+      "keyword": "cold",
+      "count": 620
+    },
+    {
+      "keyword": "censor",
+      "count": 593
+    },
+    {
+      "keyword": "safety",
+      "count": 577
+    },
+    {
+      "keyword": "changed",
+      "count": 555
+    },
+    {
+      "keyword": "nsfw",
+      "count": 490
+    },
+    {
+      "keyword": "distant",
+      "count": 460
+    },
+    {
+      "keyword": "alternative",
+      "count": 328
+    },
+    {
+      "keyword": "guideline",
+      "count": 275
+    }
+  ],
+  "word_count_mean": 298.9489577765901,
+  "word_count_median": 168.0
+}

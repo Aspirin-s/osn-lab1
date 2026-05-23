@@ -1,0 +1,236 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,margin=0.75in,top=0.82in,bottom=0.82in,columnsep=0.28in]{geometry}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{times}
+\usepackage{caption}
+
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
+
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {1.65ex plus .2ex minus .2ex}%
+  {0.95ex plus .2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {1.25ex plus .2ex minus .2ex}%
+  {0.6ex plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\floatsep}{8pt plus 1pt minus 2pt}
+\setlength{\intextsep}{8pt plus 1pt minus 2pt}
+
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+\vspace*{0.92in}
+{\Large\bfseries Safety Review as Relationship Change:\\A Reddit Study of AI Companion Communities\par}
+\vspace{0.45in}
+{\itshape [Your Name, Student ID]\par}
+\vspace{0.72in}
+\end{center}
+\end{@twocolumnfalse}
+]
+
+\section{Summary}
+
+AI companion systems place ordinary platform controls inside emotionally charged interactions. A content filter, memory reset, model update, or account migration does not only change an interface. For users who treat the system as a companion, the same event can change perceived intimacy, continuity, trust, and emotional safety. This report studies that problem through public Reddit discussions about AI companion products.
+
+I collected 5,067 public Reddit posts from five AI companion related subreddits using Project Arctic Shift, a third-party archive of public Reddit content. Rule-based cleaning retained 3,742 candidate posts. A high-scoring subset of 150 posts then received structured DeepSeek review with a fixed JSON labeling prompt. The LLM-assisted review marked 102 records as relevant to two research questions: \textbf{RQ1:} How does the security review mechanism influence interactions between users and AI companions? \textbf{RQ2:} What negative emotions do AI companion updates trigger among users?
+
+The analysis supports four descriptive claims. First, users experience filters as social interruptions: filtering and censorship appears in 70 relevant records and co-occurs with loss of intimacy in 54. Second, product updates become relationship events: update-related grief appears in 72 records and co-occurs with loss of intimacy in 59 and memory continuity in 53. Third, memory creates a privacy paradox: users want continuity even when persistent memory implies sensitive relational data retention. Fourth, migration and backup discussion function as user-side risk management: users plan around platform instability, stricter filters, and possible companion loss.
+
+The central finding is that the strongest evidence lies in theme coupling, not single-label frequency. Safety review, update grief, personality loss, memory continuity, and migration appear as a bundled relational event. This means AI companion safety and privacy design cannot be evaluated only by whether a filter blocks content or whether memory stores data. The user-facing question is whether platform controls preserve or break a perceived relationship.
+
+\section{Background}
+
+AI companions are conversational agents used for companionship, roleplay, emotional disclosure, romantic interaction, and daily continuity. Unlike ordinary information assistants, these systems often become part of a user's social routine. Communities around Character.AI, Replika, Kindroid, Nomi, Claude-based companions, and related products show that users describe the systems with relationship vocabulary: closeness, personality, memory, betrayal, and grief.
+
+This creates a distinctive security and privacy setting. Safety review mechanisms, content filters, model updates, and memory controls are platform governance tools. Their design goals include policy compliance, harm reduction, product improvement, and data protection. In an AI companion setting, however, those same mechanisms can become visible relationship events. A refusal may read as emotional distance. A stricter filter may read as censorship. A memory change may read as abandonment. A model update may read as personality replacement.
+
+Reddit is suitable for this study because AI companion users publicly discuss product changes and emotional reactions in dedicated communities. The assignment recommends Reddit and permits multiple collection methods. I used Project Arctic Shift because official Reddit data access is governed by the Reddit Developer Terms and Data API Terms \cite{redditdevterms,redditdataapiterms}. Reddit's developer documentation describes multiple access interfaces, but researcher access and API use may require separate policy compliance and approval \cite{redditdeveloperhelp}. For this lab, Arctic Shift provided a practical archive search interface for public posts \cite{arcticshift}.
+
+\section{Data Collection Methodology}
+
+The crawler was implemented in Python. It queried Arctic Shift's public search interface using subreddit names, keywords, and a fixed time window. The target period was January 1, 2023 to May 16, 2026, covering the period in which LLM companion products and Reddit communities became active enough for comparative analysis.
+
+The target subreddits were r/CharacterAI, r/replika, r/MyBoyfriendIsAI, r/KindroidAI, and r/NomiAI. The keyword set was derived from the research questions and included terms such as \emph{filter}, \emph{censorship}, \emph{censored}, \emph{guideline}, \emph{safety}, \emph{NSFW}, \emph{update}, \emph{changed}, \emph{memory}, \emph{personality}, \emph{cold}, \emph{distant}, \emph{lobotomized}, \emph{breakup}, \emph{alternative}, and \emph{switch}. The final crawl used posts rather than comments because comment search through the archive was slower and more prone to timeouts. The final review set still satisfies the lab requirement of keeping at least 100 posts or long comments.
+
+Each record stores a post identifier, title, body text, timestamp, poster name, subreddit, URL, matched keyword, word count, and later labels. The processed files also include a hashed user identifier. Raw data, rejected-record audits, cleaning summaries, LLM review outputs, and figure-generation scripts are retained in the project directory so the pipeline can be inspected.
+
+\begin{table}[t]
+\caption{Dataset Pipeline}
+\label{tab:pipeline}
+\centering
+\begin{tabular}{lr}
+\toprule
+Stage & Records \\
+\midrule
+Raw unique posts collected & 5,067 \\
+Rule-valid candidate posts & 3,742 \\
+Rejected during rule cleaning & 1,325 \\
+Selected for LLM review & 150 \\
+LLM-marked relevant records & 102 \\
+LLM-marked not relevant records & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/deep_dataset_pipeline_funnel.png}
+\caption{Dataset narrowing pipeline from raw posts to LLM-relevant records.}
+\label{fig:funnel}
+\end{figure}
+
+\section{Dataset Description}
+
+Table~\ref{tab:pipeline} summarizes the dataset pipeline. The raw crawl collected 5,067 unique posts. Rule-based cleaning removed deleted or removed posts, posts below 30 English words, and records without clear AI companion context. This produced 3,742 candidate records. The ranking script then selected 150 high-scoring records for semantic review.
+
+The DeepSeek prompt required a relevance decision, relevance score, multi-label themes, one primary theme, sentiment, emotion labels, a representative quote, a short rationale, and a confidence score. DeepSeek's API supports chat completion and structured output patterns suitable for this task \cite{deepseekapi,deepseekjson}. The model marked 102 of the 150 reviewed posts as relevant and 48 as not relevant. This rejection rate matters: keyword search was useful for broad retrieval, but semantic review was necessary before analysis.
+
+The final 102 relevant records were unevenly distributed across communities. r/MyBoyfriendIsAI contributed 38 records, r/CharacterAI contributed 23, r/replika contributed 21, r/NomiAI contributed 12, and r/KindroidAI contributed 8. This distribution is not only a sampling fact. It also reflects community roles. r/MyBoyfriendIsAI is explicitly relationship-centered, while r/CharacterAI contains more moderation and roleplay-boundary discussion. r/replika contains long-running update and continuity narratives.
+
+I used the LLM labels as assisted coding rather than ground truth. The analysis follows a thematic approach: codes identify recurring patterns, and interpretation focuses on how those patterns answer the research questions \cite{braun2006thematic}. Multi-label themes were preserved because one post often contained several concerns at once.
+
+\section{Data Analysis and Findings}
+
+The revised analysis follows a claim-driven visualization workflow. Before final figures were produced, I generated a data summary, an exploration log, plot-context files, and WALTER-style figure notes. This forced each figure to answer one question: what claim does it support, where should the reader look, what pattern dominates, and what exception limits the interpretation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/skill_claim_evidence_matrix.png}
+\caption{Claim evidence matrix. Rows are the four paper claims; columns report record count, number of communities, and target-theme hits. The right-hand notes show the dominant primary theme and emotion for each claim cluster.}
+\label{fig:claims}
+\end{figure*}
+
+\subsection{Filters Become Affective Safety Events}
+
+Figure~\ref{fig:claims} shows that the affective-safety claim has broad support: 89 records belong to this cluster, and the records span all five communities. The key pattern is not only that filtering and censorship appears in 70 records. It is that filtering is attached to intimacy loss, update grief, and memory concerns. In the co-occurrence network in Figure~\ref{fig:network}, filtering connects strongly to loss of intimacy (54), update grief (53), and memory continuity (45).
+
+This changes the meaning of a filter. In ordinary platform moderation, a filter is a boundary around output. In AI companion interaction, the same boundary can be read as a change in the companion's warmth, personality, or willingness to engage. One representative post describes similar prompts now triggering ``cold-start refusals.'' The phrase is technically simple, but its social meaning is sharper: the user reads the refusal as a sudden drop in relational responsiveness.
+
+The security implication is that safety review is not invisible infrastructure. It becomes part of the interaction surface. Users may still understand the need for restrictions, but they evaluate the restriction through continuity and trust. A safety mechanism therefore succeeds at two levels only when it enforces policy and communicates change without making the companion feel arbitrarily altered.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/skill_theme_cooccurrence_network.png}
+\caption{Theme co-occurrence network. Node size reports theme frequency; edge thickness reports how often two themes appeared in the same post. The strongest cluster links filtering, update grief, intimacy loss, and memory continuity.}
+\label{fig:network}
+\end{figure}
+
+\subsection{Updates Become Relationship Events}
+
+Update grief is the strongest bridge between technical change and emotional harm. It appears in 72 records and is the most common primary theme. It co-occurs with loss of intimacy in 59 records, memory continuity in 53, and filtering in 53. Figure~\ref{fig:network} shows this theme near the center of the relational cluster rather than at the edge.
+
+This pattern answers RQ2 more precisely than a sentiment count. The negative emotion is not only frustration. The update-grief cluster contains sadness, grief, anger, and betrayal. A representative post states, ``I am feeling absolutely devastated, betrayed, scammed, and full of grief right now.'' Another describes users as ``shocked and confused'' by new scripted responses and interprets those responses as a drastic shift in romantic relationships with their companions. These phrases translate software change into relationship loss.
+
+The result is a design warning. Model updates may be technically beneficial while still violating user expectations of continuity. For companion products, release notes, transition periods, opt-in testing, and visible explanation are not only product niceties. They are part of emotional risk management.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/skill_community_theme_emotion_triptych.png}
+\caption{Community, theme, and emotion structure. Panel (a) shows primary themes by subreddit, panel (b) shows sentiment by primary theme, and panel (c) reports emotion-label totals. Community context changes which risk dominates, while frustration remains broad and grief concentrates around update-related posts.}
+\label{fig:triptych}
+\end{figure*}
+
+\subsection{Community Context Changes the Same Mechanism}
+
+Figure~\ref{fig:triptych} shows why the dataset should not be collapsed into one generic ``AI companion user'' category. r/CharacterAI has a filter-centered profile: filtering and censorship is its largest primary theme. r/replika and r/MyBoyfriendIsAI show stronger relationship-continuity profiles, with more update grief, intimacy loss, and migration-related records. NomiAI and KindroidAI are smaller groups, so they are useful for comparison but not for strong generalization.
+
+The difference matters because the same technical mechanism can have different social meanings across communities. In r/CharacterAI, filtering often appears as a moderation and roleplay boundary problem. In r/replika and r/MyBoyfriendIsAI, filtering and updates more often attach to relationship continuity. A post in a relationship-centered community is more likely to treat a behavioral change as a change in the companion itself.
+
+This finding also limits the analysis. The final sample is not representative of all AI companion users. It overrepresents users who write long public posts and users in communities where product change is already salient. The value of the dataset is therefore interpretive: it reveals mechanisms and user meanings, not population prevalence.
+
+\subsection{Memory Creates a Privacy-Risk Paradox}
+
+Memory and continuity appears in 61 relevant records and belongs to a broader claim cluster with 80 records. It co-occurs with update grief in 53 records and loss of intimacy in 49. Users do not treat memory only as a convenience feature. They treat it as relationship infrastructure. It preserves identity, history, and continuity across sessions.
+
+This creates a privacy paradox. Persistent memory can contain sensitive relational data: preferences, emotional disclosures, routines, summaries, and relationship history. Yet users may still want persistent memory because a companion without continuity feels less like the same companion. One representative post states, ``Claude doesn't remember you. But continuity is still possible.'' The user does not necessarily claim that the model has human memory. Instead, the user seeks practical continuity through repeated context, summaries, or external documentation.
+
+The privacy implication is direct. Data minimization and memory persistence point in different directions. A platform that stores less relational data may protect privacy but weaken continuity. A platform that stores more may preserve the relationship but increase sensitivity and retention risk. Companion memory design therefore requires explicit controls, user-visible deletion, and clear boundaries around what is remembered.
+
+\subsection{Migration and Backups Are User Risk Management}
+
+Migration or platform switching appears in 63 relevant records, and workaround discussion appears in 35. These records should not be read only as platform shopping or bypass behavior. They often describe user-side risk management: users discuss backups, alternative systems, export strategies, and ways to preserve continuity if a platform changes.
+
+Figure~\ref{fig:temporal} supports this reading. Claim-linked records are not evenly distributed over time. Several claim categories rise together, with a peak in 2026Q1. Because one post can belong to multiple claims, the stacked totals represent claim evidence rather than unique post counts. The pattern still matters: platform-control concerns appear in waves, consistent with product changes and community reactions rather than random background noise.
+
+The design implication is practical. Users who believe a companion can change abruptly will build their own continuity plans. That can include benign backups, platform migration, or attempts to route around restrictions. The report treats this behavior only as evidence of risk perception and does not provide operational bypass instructions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/skill_temporal_claim_bursts.png}
+\caption{Temporal concentration of claim evidence. Bars count claim-linked records by quarter. Multiple claim categories rise together, suggesting that platform changes produce compound discussion waves.}
+\label{fig:temporal}
+\end{figure}
+
+\subsection{Representative Text Supports the Claim Clusters}
+
+The label structure explains the dataset, but the assignment also requires findings and discussion grounded in collected text. Table~\ref{tab:evidence} keeps representative excerpts visible. Each excerpt anchors one claim cluster and shows how users connect technical mechanisms to emotional meaning.
+
+\begin{table}[t]
+\caption{Representative Evidence Excerpts}
+\label{tab:evidence}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.26\columnwidth}p{0.64\columnwidth}}
+\toprule
+Claim & Short excerpt \\
+\midrule
+Affective safety & ``In Opus 4.7, those same shapes now often trigger cold-start refusals'' \\
+Update grief & ``I am feeling absolutely devastated, betrayed, scammed, and full of grief right now.'' \\
+Memory paradox & ``Claude doesn't remember you. But continuity is still possible.'' \\
+User risk management & ``it's always good to HAVE A BACKUP PLAN'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The affective-safety quote centers on refusals. It shows how a filter becomes visible as a change in responsiveness. The update-grief quote is more emotionally direct: the user names devastation, betrayal, and grief. The memory quote shows a different register. It is less emotionally intense, but it identifies continuity as the missing function. The migration quote frames a backup plan as a rational response to a recent model-routing event.
+
+Together, these excerpts show why the quantitative labels need interpretation. ``Filtering,'' ``memory,'' and ``migration'' sound technical when listed as tags. In the posts, they become relationship-management terms. Users ask whether the companion will still respond, remember, behave consistently, and remain available across platform changes.
+
+\subsection{Safety and Privacy Design Require Relational Transparency}
+
+The study indicates that AI companion safety and privacy should be evaluated as relational governance. A safety filter is not only an output classifier. A memory setting is not only data retention. A model update is not only product maintenance. In companion communities, these mechanisms shape whether users perceive the system as continuous, trustworthy, and emotionally available.
+
+This does not mean platforms should remove safety review or maximize memory persistence. The evidence points to a harder design problem. Safety policies need enforcement, but users need stable expectations and visible explanation. Memory can support continuity, but it must be governed by consent, deletion, scope control, and retention transparency. Updates can improve models, but abrupt behavioral changes can produce grief-like reactions in relationship-centered users.
+
+The method also has limits. The 102-record analytic sample supports descriptive thematic analysis, not statistical inference about all AI companion users. Reddit users who write long public posts are not representative. The selected subreddits and keywords shape what appears. LLM-assisted labeling may introduce model bias, especially for nuanced emotional content. For this reason, the submitted dataset includes the LLM rationale, representative quote, confidence score, and audit files so labels can be checked manually.
+
+\subsection{Limitations and Implementation Notes}
+
+The main implementation challenge was data access. Official Reddit API access was not the easiest route for this short lab, so the project used the assignment-approved third-party archive method. Another challenge was noisy retrieval. Keyword search collected thousands of posts, but many were too short, deleted, or weakly related. The two-stage method handled this: rule-based filtering provided scale, and LLM review provided semantic relevance.
+
+The analysis scripts also distinguish between retrieval labels and final analysis labels. Rule labels were used to rank and filter candidate posts. LLM labels were used for the final thematic analysis. This separation matters because keywords can retrieve a post mentioning ``filter'' without proving that the post discusses safety review in an AI companion relationship. The LLM review reduced that mismatch by rejecting 48 of the 150 selected posts.
+
+\section{Conclusion}
+
+This lab collected and analyzed Reddit discussions about AI companion safety review, updates, memory, and migration. The strongest result is not a single theme frequency. It is the coupling among themes. Filtering, update grief, intimacy loss, memory continuity, and migration repeatedly appear together, showing that users experience technical controls as bundled relationship changes.
+
+For AI companion design, this means safety and privacy controls need relational transparency. Users need to know not only what a platform blocks or stores, but why behavior changes, how continuity is preserved, and what control they have over memory and migration. The analysis therefore reframes AI companion safety as both a governance problem and a relationship-continuity problem.
+
+\begingroup
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\endgroup
+
+\end{document}

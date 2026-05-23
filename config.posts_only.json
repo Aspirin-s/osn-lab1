@@ -1,0 +1,40 @@
+{
+  "research_question": "How does the security review mechanism influence interactions between users and AI companions?",
+  "supplementary_question": "What negative emotions do AI companion updates trigger among users?",
+  "api_base_url": "https://arctic-shift.photon-reddit.com",
+  "after": "2023-01-01",
+  "before": "2026-05-16",
+  "limit_per_query": 100,
+  "comment_limit_per_query": 15,
+  "request_timeout_seconds": 18,
+  "request_delay_seconds": 0.05,
+  "source_types": [
+    "post"
+  ],
+  "subreddits": [
+    "CharacterAI",
+    "replika",
+    "MyBoyfriendIsAI",
+    "KindroidAI",
+    "NomiAI"
+  ],
+  "keywords": [
+    "filter",
+    "censorship",
+    "censored",
+    "guideline",
+    "safety",
+    "NSFW",
+    "update",
+    "changed",
+    "memory",
+    "personality",
+    "cold",
+    "distant",
+    "lobotomized",
+    "breakup",
+    "alternative",
+    "switch"
+  ]
+}
+

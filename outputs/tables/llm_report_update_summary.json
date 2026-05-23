@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-05-18T12:53:00.944440+00:00",
+  "llm_reviewed_records": 150,
+  "llm_relevant_records": 102,
+  "figures": [
+    "llm_relevance_review.png",
+    "llm_relevant_records_by_subreddit.png",
+    "llm_relevant_theme_distribution.png",
+    "llm_relevant_emotion_distribution.png",
+    "llm_primary_theme_distribution.png"
+  ],
+  "report_markdown": "D:\\Codefield\\osn\\lab1\\report\\lab1_report.md",
+  "report_pdf": "D:\\Codefield\\osn\\lab1\\report\\lab1_report.pdf"
+}

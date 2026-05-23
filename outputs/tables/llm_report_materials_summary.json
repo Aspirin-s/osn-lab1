@@ -1,0 +1,101 @@
+{
+  "llm_reviewed_records": 150,
+  "llm_relevant_records": 102,
+  "llm_not_relevant_records": 48,
+  "mean_llm_confidence": 0.9033333333333335,
+  "mean_relevant_confidence": 0.887745098039216,
+  "top_themes": [
+    {
+      "theme": "loss_of_intimacy_or_personality",
+      "records": 73,
+      "share": 0.4866666666666667
+    },
+    {
+      "theme": "update_related_grief",
+      "records": 72,
+      "share": 0.48
+    },
+    {
+      "theme": "filtering_and_censorship",
+      "records": 70,
+      "share": 0.4666666666666667
+    },
+    {
+      "theme": "migration_or_platform_switching",
+      "records": 63,
+      "share": 0.42
+    },
+    {
+      "theme": "memory_and_continuity",
+      "records": 61,
+      "share": 0.4066666666666667
+    },
+    {
+      "theme": "not_relevant",
+      "records": 48,
+      "share": 0.32
+    },
+    {
+      "theme": "workaround_discussion",
+      "records": 35,
+      "share": 0.2333333333333333
+    }
+  ],
+  "top_emotions": [
+    {
+      "emotion": "frustration",
+      "records": 63,
+      "share": 0.42
+    },
+    {
+      "emotion": "none",
+      "records": 57,
+      "share": 0.38
+    },
+    {
+      "emotion": "sadness",
+      "records": 34,
+      "share": 0.2266666666666666
+    },
+    {
+      "emotion": "concern",
+      "records": 32,
+      "share": 0.2133333333333333
+    },
+    {
+      "emotion": "grief",
+      "records": 24,
+      "share": 0.16
+    },
+    {
+      "emotion": "confusion",
+      "records": 16,
+      "share": 0.1066666666666666
+    },
+    {
+      "emotion": "hope",
+      "records": 15,
+      "share": 0.1
+    },
+    {
+      "emotion": "anger",
+      "records": 12,
+      "share": 0.08
+    },
+    {
+      "emotion": "betrayal",
+      "records": 11,
+      "share": 0.0733333333333333
+    },
+    {
+      "emotion": "relief",
+      "records": 4,
+      "share": 0.0266666666666666
+    },
+    {
+      "emotion": "anxiety",
+      "records": 3,
+      "share": 0.02
+    }
+  ]
+}

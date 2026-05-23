@@ -1,0 +1,6 @@
+IssueID,Phase,Title,Status,Verified_Citations,Notes
+R1,Research,Verify citation sources,DONE,7,"Reddit, DeepSeek, Arctic Shift, and thematic analysis references checked through web search or official docs."
+W1,Writing,Write IEEEtran main text,DONE,7,"Sections adapted from Lab 1 report structure and existing project data."
+W2,Writing,Integrate figures and tables,DONE,0,"Copied latest LLM-based figures into paper/figures."
+Q1,QA,Compile with pdflatex and bibtex,DONE,0,"Build sequence completed: pdflatex, bibtex, pdflatex, pdflatex."
+Q2,QA,Check warnings, references, figures, and two-column layout,DONE,0,"No LaTeX errors, undefined citations/references, or Overfull hbox warnings detected. Underfull URL warnings remain in bibliography only."

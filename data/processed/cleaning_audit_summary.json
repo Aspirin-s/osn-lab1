@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-05-16T05:48:34.702488+00:00",
+  "raw_records": 5067,
+  "deduplicated_records": 5067,
+  "valid_records": 3742,
+  "rejected_records": 1325,
+  "target_min_valid": 100,
+  "minimum_word_count": 30,
+  "theme_counts": {
+    "migration_or_platform_switching": 2323,
+    "loss_of_intimacy_or_personality": 2090,
+    "update_related_grief": 1658,
+    "filtering_and_censorship": 1360,
+    "memory_and_continuity": 1262,
+    "workaround_discussion": 681
+  },
+  "reject_reason_counts": {
+    "deleted_or_removed": 588,
+    "missing_ai_companion_context": 429,
+    "too_short": 308
+  }
+}
