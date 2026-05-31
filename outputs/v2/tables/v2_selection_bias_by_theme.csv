@@ -1,0 +1,7 @@
+theme,candidate_pool_count,candidate_pool_share,high_score_sample_count,high_score_sample_share,stratified_random_sample_count,stratified_random_sample_share
+filtering_and_censorship,1360,0.3634420096205238,102,0.68,48,0.32
+update_related_grief,1658,0.44307856761090325,124,0.8266666666666667,61,0.4066666666666667
+loss_of_intimacy_or_personality,2090,0.5585248530197755,137,0.9133333333333333,76,0.5066666666666667
+memory_and_continuity,1262,0.3372528059861037,110,0.7333333333333333,54,0.36
+migration_or_platform_switching,2323,0.6207910208444682,122,0.8133333333333334,99,0.66
+workaround_discussion,681,0.1819882415820417,66,0.44,25,0.16666666666666666

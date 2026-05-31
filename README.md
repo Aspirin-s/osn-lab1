@@ -17,11 +17,13 @@ Supplementary question:
 ```text
 data/raw/        Raw Reddit records
 data/interim/    Intermediate merged and deduplicated records
-data/processed/  Final cleaned dataset for analysis
+data/processed/  First-pass cleaned dataset and LLM labels
+data/v2/         Second-pass candidate pool, comparison samples, and review sheet
 outputs/figures/ Generated charts
 outputs/tables/  Summary tables
 outputs/quotes/  Representative anonymized quotes
-report/          Lab report draft and final PDF
+outputs/v2/      Second-pass sampling diagnostics and figures
+paper/           LaTeX paper source, references, notes, and current PDF
 scripts/         Collection, cleaning, analysis, and visualization scripts
 ```
 
@@ -67,10 +69,36 @@ files or config files.
 python .\scripts\07_prepare_llm_report_materials.py
 ```
 
+7. Build the v2 sampling and bias audit packet:
+
+```powershell
+python .\scripts\11_v2_sampling_and_bias_audit.py
+```
+
+Before rewriting final claims, manually review:
+
+```text
+data/v2/v2_manual_review_sheet.csv
+```
+
+Use the guide in:
+
+```text
+paper/notes/v2_manual_review_guide.md
+```
+
+8. After manual review, validate and analyze the human labels:
+
+```powershell
+python .\scripts\12_validate_human_review.py
+python .\scripts\13_v2_human_review_analysis.py
+```
+
 ## Submission Items
 
 The final ZIP should contain:
 
 - Raw and processed datasets
+- V2 review sheet or completed review labels
 - Source code
-- The PDF lab report
+- The final PDF paper in `paper/main.pdf`

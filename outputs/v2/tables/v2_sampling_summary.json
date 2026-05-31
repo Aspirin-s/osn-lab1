@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-05-30T02:04:42.320280+00:00",
+  "random_seed": 3230101607,
+  "inputs": {
+    "candidate_pool": "data\\processed\\valid_ai_companion_security_review_dataset.csv",
+    "v1_llm_top150": "data\\processed\\final_review_dataset_150_llm_labeled.csv"
+  },
+  "counts": {
+    "candidate_pool": 3742,
+    "high_score_sample": 150,
+    "stratified_random_sample": 150,
+    "manual_review_packet": 80,
+    "high_random_overlap": 6
+  },
+  "diagnosis": [
+    "The v1 paper over-relied on a top-score sample, so v2 separates high-relevance evidence from a stratified random control.",
+    "The stratified random sample preserves both subreddit and year-quarter coverage where possible.",
+    "Manual review is required before v2 claims should be treated as final."
+  ],
+  "artifacts": {
+    "candidate_pool": "data/v2/v2_candidate_pool.csv",
+    "high_score_sample": "data/v2/v2_high_score_sample.csv",
+    "stratified_random_sample": "data/v2/v2_stratified_random_sample.csv",
+    "manual_review_sheet": "data/v2/v2_manual_review_sheet.csv",
+    "bias_dashboard": "outputs/v2/figures/v2_sampling_bias_dashboard.png"
+  }
+}

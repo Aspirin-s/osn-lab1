@@ -1,0 +1,45 @@
+{
+  "generated_at_utc": "2026-05-30T05:11:16.826614+00:00",
+  "source": "data\\v2\\v2_manual_review_sheet.csv",
+  "rows": 80,
+  "human_relevance": {
+    "yes": 29,
+    "no": 27,
+    "partial": 24
+  },
+  "human_primary_theme": {
+    "not_relevant": 27,
+    "loss_of_intimacy_or_personality": 16,
+    "update_related_grief": 14,
+    "filtering_and_censorship": 12,
+    "workaround_discussion": 3,
+    "migration_or_platform_switching": 3,
+    "memory_and_continuity": 3,
+    "neutral_or_supportive_safety": 2
+  },
+  "human_emotion": {
+    "neutral": 36,
+    "frustration": 18,
+    "grief": 8,
+    "concern": 8,
+    "sadness": 5,
+    "confusion": 4,
+    "hope": 1
+  },
+  "human_causal_link": {
+    "unclear": 35,
+    "co_occurrence_only": 18,
+    "explicit_causal": 15,
+    "temporal_association": 12
+  },
+  "human_quote_ok": {
+    "context_needed": 28,
+    "no": 27,
+    "yes": 25
+  },
+  "hard_validation_errors": 0,
+  "note_flags": 31,
+  "usable_quote_anchors": 15,
+  "exact_duplicate_record_ids": 0,
+  "exact_duplicate_titles": 3
+}

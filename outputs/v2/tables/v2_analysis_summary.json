@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-05-30T05:22:25.826425+00:00",
+  "source": "data\\v2\\v2_manual_review_sheet.csv",
+  "n_reviewed": 80,
+  "n_core_relevant": 29,
+  "n_contextual_or_weak": 24,
+  "n_excluded": 27,
+  "n_included_yes_or_partial": 53,
+  "n_explicit_causal": 15,
+  "n_temporal_association": 12,
+  "n_co_occurrence_only": 18,
+  "n_quote_anchor_candidates": 15,
+  "top_included_themes": {
+    "loss_of_intimacy_or_personality": 16,
+    "update_related_grief": 14,
+    "filtering_and_censorship": 12,
+    "workaround_discussion": 3,
+    "migration_or_platform_switching": 3
+  },
+  "top_included_emotions": {
+    "frustration": 18,
+    "neutral": 9,
+    "grief": 8,
+    "concern": 8,
+    "sadness": 5
+  },
+  "interpretive_rule": "Use yes records for core claims, yes+explicit+quote_yes records for quote anchors, partial records for context or limitations, and never treat co-occurrence-only rows as causal evidence."
+}

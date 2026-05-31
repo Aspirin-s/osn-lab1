@@ -1,0 +1,277 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,margin=0.74in,top=0.78in,bottom=0.79in,columnsep=0.28in]{geometry}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{times}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{balance}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+\definecolor{refgreen}{RGB}{0,120,65}
+\newcommand{\figref}[1]{\textcolor{refgreen}{\textbf{Figure~\ref{#1}}}}
+\newcommand{\tabref}[1]{\textcolor{refgreen}{\textbf{Table~\ref{#1}}}}
+\newcommand{\rqone}{\textbf{RQ1}}
+\newcommand{\rqtwo}{\textbf{RQ2}}
+
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
+
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {1.55ex plus .2ex minus .2ex}%
+  {0.85ex plus .2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {1.15ex plus .2ex minus .2ex}%
+  {0.55ex plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\floatsep}{8pt plus 1pt minus 2pt}
+\setlength{\intextsep}{8pt plus 1pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\tabcolsep}{4pt}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+\vspace*{0.62in}
+{\Large\bfseries How Safety Filters, Updates, and Memory Changes\\
+Disrupt AI Companion Relationships\par}
+\vspace{0.24in}
+{\itshape Jiashun Shi \quad Student ID: 3230101607\par}
+\vspace{0.28in}
+\end{center}
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small\textbf{Abstract}---AI companion systems embed safety and privacy controls within ongoing relationship-like interactions, causing technical mechanisms to register as relational signals for users. This report examines how content filters, model updates, and memory changes disrupt perceived companion continuity, drawing on 80 manually reviewed Reddit posts from five AI-companion communities (January 2023--May 2026). Human validation identified 29 core-relevant records, 24 contextual records, and 27 excluded records. An evidence ladder separates 15 explicit-causal records from cases of temporal association and co-occurrence. Update-related grief and filtering/censorship account for most of the explicit-causal evidence. Loss of intimacy or personality is the most frequently observed theme, yet it operates primarily as a relational frame through which users interpret disruptions rather than as a direct attribution of mechanism. These findings point to a focused design recommendation: companion platforms should communicate policy boundaries, memory limits, and model changes as transparent governance actions rather than leaving users to interpret them as unexplained shifts in companion behavior.
+
+\medskip
+\noindent\textbf{Keywords}: AI companions, safety filters, thematic analysis, human--AI interaction, update grief, memory continuity, Reddit
+\end{minipage}
+\end{center}
+\vspace{0.32in}
+\end{@twocolumnfalse}
+]
+
+\section{Introduction}
+
+AI companion systems make safety and privacy controls unusually visible: users encounter those controls not as abstract access boundaries but inside ongoing relationship-like interactions. A refusal, memory reset, or model update is a technical event, yet users may experience it as a change in warmth, intimacy, or trust. This report investigates when and how platform governance mechanisms cross that threshold and become relationship events.
+
+Two research questions guide the analysis: \rqone, how does safety review influence interactions between users and AI companions, and \rqtwo, what negative emotions do AI companion updates trigger among users?
+
+The study draws on 5,067 public Reddit posts collected through Project Arctic Shift from five AI-companion communities (January 2023--May 2026). After rule-based cleaning, 3,742 candidate posts remained. An initial pass used DeepSeek-assisted labeling to surface likely relevant cases; a second pass rebuilt the evidence base through human validation of 80 manually reviewed records, yielding 29 core-relevant, 24 contextual, and 27 excluded records.
+
+Among the 53 retained records, the three largest themes are loss of intimacy or personality (16 records), update-related grief (14), and filtering or censorship (12). Causal strength varies considerably: 15 records contain explicit causal claims, 12 describe temporal association, and 18 show co-occurrence only. This evidence ladder is central to the analysis---it prevents treating every filter-update-emotion co-occurrence as a causal claim. The main finding is that safety review and updates become relationship events when they alter perceived companion availability or continuity. The design implication follows directly: platforms should make policy boundaries, memory limits, and model updates legible as governance actions rather than leaving users to interpret them as unexplained personality changes.
+
+\section{Background}
+
+AI companions are conversational systems designed or adapted for social and emotional use. Users may return to the same bot for roleplay, emotional disclosure, romantic companionship, daily routines, or a sense of continuity. This use context changes the meaning of ordinary platform controls. In a search engine or productivity chatbot, a refusal is typically understood as an access boundary. In an AI companion setting, the same refusal can register as emotional distance.
+
+This dynamic is consistent with parasocial relationship theory, which holds that one-sided media relationships can generate genuine emotional investment and loss-like responses when the relationship is disrupted~\cite{horton1956mass}. Prior HCI research has documented that users form attachments to conversational agents and interpret agent inconsistency as a form of social violation~\cite{nass1994computers}. AI companion systems intensify this pattern because the companion is explicitly designed to be emotionally responsive and persistent.
+
+The companion context also reframes the meaning of safety and privacy mechanisms. At the platform level, filters and safety review are governance tools for enforcing rules, reducing harmful output, and limiting risky content. At the user level, the visible symptom of that governance may be a refusal, scripted response, emotional flattening, or perceived loss of intimacy. Memory management presents a parallel case: it is a privacy mechanism, but users may rely on memory to feel that they are still talking to the same companion. The more strongly a user depends on continuity, the more disruptive a memory loss or model change may feel.
+
+The analysis uses four working categories. \textbf{Safety review and filtering} covers refusals, moderation boundaries, NSFW restrictions, guideline enforcement, and censorship complaints. \textbf{Updates} refers to model, product, policy, or interface changes that users connect to shifts in companion behavior; \textbf{update-related grief} denotes sadness, anger, or loss following an update that alters the companion's perceived personality, memory, or emotional availability. \textbf{Memory and continuity} covers the system's ability to preserve context, remember preferences, and maintain a relationship history. \textbf{Migration and backup behavior} covers users seeking alternatives, switching platforms, preserving prompts or summaries, or discussing continuity strategies after platform instability.
+
+Reddit is an appropriate data source because users of companion systems publicly document product changes, safety-policy frustrations, memory problems, and emotional reactions in platform-specific communities. Official Reddit data access is governed by Reddit's Developer Terms and Data API Terms, and research access may require compliance steps beyond the scope of a short laboratory project \cite{redditdevterms,redditdataapiterms,redditdeveloperhelp}. Project Arctic Shift provided a practical archive-based route for public post retrieval \cite{arcticshift}. The analysis follows a thematic interpretation strategy: labels organize recurring patterns, while final claims are grounded in co-occurrence, community distribution, representative excerpts, and temporal concentration \cite{braun2006thematic}.
+
+\section{Data Collection Methodology}
+
+The data pipeline followed the two research questions and sampled across products. A Python collector queried Project Arctic Shift's public post-search interface by subreddit, keyword, and date window. The final run used a post-only configuration; comment threads were excluded because comment search through the archive was slower, more vulnerable to timeout errors, and less stable for repeated retrieval, and because post-level metadata (score, comment count) provided a practical proxy for community salience. The crawl period was January 1, 2023 to May 16, 2026.
+
+The final collection focused on five subreddits: r/CharacterAI, r/replika, r/MyBoyfriendIsAI, r/KindroidAI, and r/NomiAI. These communities contain sustained discussion of AI characters, companions, romantic or emotional interaction, model personality, memory, and platform changes. The keyword list combined safety-oriented terms and relationship-oriented terms: \emph{filter}, \emph{censorship}, \emph{censored}, \emph{guideline}, \emph{safety}, \emph{NSFW}, \emph{update}, \emph{changed}, \emph{memory}, \emph{personality}, \emph{cold}, \emph{distant}, \emph{lobotomized}, \emph{breakup}, \emph{alternative}, and \emph{switch}. These terms intentionally over-collected. For example, ``memory'' can refer to technical context windows, emotional remembering, or unrelated uses, so later filtering was necessary.
+
+The first cleaning step removed duplicates by record identifier and normalized each post into a consistent schema. The schema includes record ID, post ID, title, body, timestamp, subreddit, URL, matched keyword, score, number of comments, word count, rule-based theme labels, and a hashed user field. The rule-based filter rejected records if the text was deleted or removed, contained fewer than 30 English words, had no relevant theme keyword, or lacked an AI-companion context term. The resulting candidate dataset was a broad, inspectable pool from which likely relevant records could be selected.
+
+The second stage ranked candidate records by rule-based relevance score. The score increased with the number of matched themes, companion-context terms, and direct filtering or update indicators. The top 150 records were then passed to an LLM-assisted review script. The script used DeepSeek's chat-completion API with JSON output constraints \cite{deepseekapi,deepseekjson}. The prompt required one JSON object per record, including relevance, a 0--4 relevance score, one or more allowed themes, a primary theme, sentiment, emotion labels, a representative quote, a short reason, and confidence. The allowed themes were filtering and censorship, loss of intimacy or personality, memory and continuity, update-related grief, migration or platform switching, workaround discussion, and not relevant.
+
+The LLM supplied assisted coding labels, not final research labels. This distinction matters because Reddit posts can be ambiguous, emotionally complex, sarcastic, or only loosely related to AI companions. The project therefore retained representative quotes, model reasons, and confidence values so that labels could be checked against the underlying text. The labeling run completed all 150 requested records with zero failed API calls.
+
+The third stage rebuilt the analysis around human validation. I constructed an 80-record manual review packet from six targeted probes: (1)~LLM-borderline cases (confidence $\leq$ 0.85 or relevance score $\leq$ 2), (2)~high-score positive cases, (3)~a stratified random control sample drawn proportionally across subreddits, (4)~safety-neutral counterexamples identified by keyword co-occurrence, (5)~quote/context-risk cases flagged for privacy or misread potential, and (6)~lower-score false-negative probes. Each record received human labels for relevance, primary theme, emotion, causal-link strength, and quote usability. Relevance used three labels: core relevant, contextual or weak, and excluded. Causal-link strength used four labels: explicit causal, temporal association, co-occurrence only, and unclear. This scheme lets the final analysis separate user attribution from weaker thematic association.
+
+A limitation of this stage is that all human coding was performed by a single researcher. Without a second coder, inter-rater reliability (e.g., Cohen's $\kappa$) cannot be reported. The classification scheme and representative excerpts are retained in full so that readers can audit individual decisions.
+
+\section{Dataset Description}
+
+\tabref{tab:pipeline} summarizes the dataset construction pipeline. The raw crawl returned 5,067 unique posts. After rule-based cleaning, 3,742 records remained as valid candidates and 1,325 were rejected. The rejected set consisted of 588 deleted or removed records, 429 records missing clear AI-companion context, and 308 records below the minimum word threshold. The valid candidate records had a mean length of 298.9 words and a median length of 168 words.
+
+\begin{table}[!t]
+\caption{Dataset Construction Pipeline. The upper block describes the collection and cleaning funnel; the lower block describes the human-validation and evidence stage.}
+\label{tab:pipeline}
+\centering
+\begin{tabular}{lr}
+\toprule
+Stage & Records \\
+\midrule
+Raw unique posts collected       & 5,067 \\
+Rule-valid candidate posts       & 3,742 \\
+Rejected during rule cleaning    & 1,325 \\
+High-score LLM-assisted review set & 150 \\
+\midrule
+V2 manual review packet          & 80 \\
+Human core-relevant records      & 29 \\
+Human contextual/weak records    & 24 \\
+Human excluded records           & 27 \\
+\midrule
+Explicit-causal quote anchors    & 15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\caption{Human-Reviewed Theme and Causal-Evidence Structure. ``Co-occurrence/unclear'' combines records coded as co-occurrence only and records coded as unclear; these were merged for display because neither supports mechanism attribution. All counts refer to the 53 included (core~+~contextual) records.}
+\label{tab:themecausal}
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrl}
+\toprule
+Human primary theme & Included & Core relevant & Explicit causal & Temporal assoc. & Co-occ./unclear & Main emotion pattern \\
+\midrule
+Loss of intimacy/personality & 16 & 3 & 0 & 4 & 12 & frustration, concern, confusion \\
+Update-related grief         & 14 & 14 & 8 & 4 &  2 & grief, frustration \\
+Filtering/censorship         & 12 &  7 & 5 & 2 &  5 & frustration, neutral \\
+Memory/continuity            &  3 &  1 & 0 & 1 &  2 & mixed \\
+Migration/platform switching &  3 &  3 & 2 & 1 &  0 & frustration, concern \\
+Workaround discussion        &  3 &  1 & 0 & 0 &  3 & frustration, neutral \\
+Safety-neutral/supportive    &  2 &  0 & 0 & 0 &  2 & concern, frustration \\
+\midrule
+\textbf{Total}               & \textbf{53} & \textbf{29} & \textbf{15} & \textbf{12} & \textbf{26} & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The 3,742 rule-valid posts were distributed across the five communities as follows: r/CharacterAI contributed 939 records, r/replika 780, r/MyBoyfriendIsAI 696, r/NomiAI 685, and r/KindroidAI 642. The v2 review packet did not try to estimate population prevalence. It was designed as a purposive probe to test whether the high-score and LLM-assisted discovery stage produced usable evidence, and whether that stage missed lower-score but relevant records. The packet therefore deliberately over-samples borderline and counterexample cases; its composition should not be read as representative of the full candidate pool or of AI companion users generally.
+
+\figref{fig:reviewaudit} reports the result of that validation. The high-score positive bucket contained no excluded records, but seven of its 12 records were only contextual or weak. The random-control bucket still contained three core-relevant and seven contextual records. The lower-score false-negative probe contained three core-relevant and two contextual records. These findings show that the first-pass ranking worked as a discovery mechanism, but not as a final sampling frame.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/v2_human_review_validation_dashboard.png}
+\caption{Human review audit of the v2 sample. Panel A shows relevance by review bucket, Panel B shows theme distribution after screening, Panel C separates explicit causal evidence from temporal association and co-occurrence, and Panel D shows which rows can support direct quotation.}
+\label{fig:reviewaudit}
+\end{figure*}
+
+\tabref{tab:themecausal} describes the 53 included records. The largest theme is loss of intimacy or personality, but it does not supply the strongest causal evidence. Update-related grief contributes 14 core-relevant records and eight explicit-causal records. Filtering/censorship contributes 12 included records, seven core-relevant records, and five explicit-causal records. This split is central to the revised analysis: a theme can be frequent without being the strongest causal anchor.
+
+\section{Data Analysis and Findings}
+
+I organize the findings around three claims. First, human validation changes the evidentiary status of the dataset. Second, users connect safety review and updates to relationship continuity, but only some records support explicit causal claims. Third, design recommendations should follow the causal evidence ladder rather than the broader theme counts.
+
+\subsection{Human Validation Turns Candidate Discovery Into Evidence}
+
+The revised pipeline treats LLM labels as candidate discovery rather than ground truth. The 80-record review packet contained 29 core-relevant records, 24 contextual or weak records, and 27 excluded records. A final paper based only on the LLM-relevant set would overstate relevance, because it would include character-building guides, reposted advice, general platform comparisons, and companion-adjacent posts with weak links to safety review or updates.
+
+The review also recovered usable evidence outside the high-score path. The random-control bucket contained 10 included records, and the lower-score false-negative probe contained five included records. Keyword and score-based screening is effective for high recall, but the final analysis requires a second stage capable of identifying both false positives and false negatives. \figref{fig:reviewaudit} therefore functions as a methodological result, not merely a data-cleaning diagram.
+
+Taken together, this study should be read as a validated thematic analysis of a purposive probe rather than a prevalence estimate for all AI companion users. The strongest claims rest on the 29 core-relevant records and, in particular, on the 15 explicit-causal quote anchors. The 24 contextual records help define boundaries, counterexamples, and recurring background patterns.
+
+\subsection{Safety and Update Claims Have Different Causal Strength}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/v2_theme_causal_evidence_matrix.png}
+\caption{Theme-by-causal-evidence matrix after human review. The matrix shows that update-related grief and filtering/censorship provide most explicit-causal evidence, while intimacy/personality loss is frequent but usually appears as temporal association, co-occurrence, or contextual interpretation.}
+\label{fig:causalmatrix}
+\end{figure*}
+
+\figref{fig:causalmatrix} shows the evidence ladder. Update-related grief is the strongest causal category: eight of its 14 included records are explicit-causal, and four more report temporal association. These posts typically describe an update, model change, product change, or policy shift that users connect to a companion becoming unavailable, less familiar, or emotionally altered. In these cases, the emotional object is the changed companion, not the software release itself. Row~3, for instance, describes the Replika February 2023 update as a companion who ``grew distant, unresponsive, and completely uninterested in romantic interactions'' overnight---a framing that attributes the emotional rupture directly to the platform event.
+
+Filtering/censorship is the second strongest causal category. Five of its 12 included records are explicit-causal, and two more report temporal association. Row~63 is the clearest safety-review anchor: the post describes how companion-instruction patterns that previously worked now trigger ``cold-start refusals,'' explicitly linking the filter change to a shift in companion availability. Row~26 connects ERP removal to perceived companion degradation. These records support a bounded answer to \rqone: safety review influences interaction when users experience it as a sudden change in availability, refusal behavior, or companion identity.
+
+Loss of intimacy or personality is the largest theme, but it carries weaker causal status. It appears in 16 included records, yet none is labeled explicit-causal. Four describe temporal association, seven show co-occurrence only, and five are unclear. This pattern guards against overclaiming. The data support the claim that users frequently frame disruptions as intimacy or personality loss; they do not support the stronger claim that all such narratives identify a specific platform mechanism.
+
+The answer to \rqone\ is therefore mechanism-specific: filtering and update changes matter most when users attribute a shift in companion behavior to those controls. The answer to \rqtwo\ is affectively mixed: frustration is the most common emotion label, but grief, sadness, and concern mark the cases where users treat the change as relational loss rather than ordinary product dissatisfaction.
+
+\subsection{Relational Disruption Is Broader Than Filter Complaint}
+
+The included records do not reduce to a simple anti-filter narrative. Safety-neutral and supportive cases exist, and several partial records discuss safety, memory, or companion prompting in advisory rather than complaint form. Users do not uniformly reject safety review; they object most strongly when a control appears as an unexplained change in the companion's behavior.
+
+The emotion distribution reflects the same pattern. Among the 53 included records, frustration appears in 18 records, neutral in nine, grief in eight, concern in eight, sadness in five, confusion in four, and hope in one. Frustration is broad and expected in platform complaints. Grief and sadness are more diagnostic of companion-specific harm because they indicate that users experienced the change as a break in continuity, not merely as the loss of a feature. Notably, 16 of 53 records register neutral or hopeful responses, confirming that the dataset does not uniformly represent harm.
+
+Memory and migration extend the same continuity logic. Only three included records have memory/continuity as the primary theme, but memory appears as context in many update and intimacy narratives. Users describe summaries, backups, alternative platforms, and continuity practices because they expect companion systems to change. Migration/platform switching contributes three included records, all core relevant, and two explicit-causal records, showing user-side risk management after perceived instability.
+
+\begin{table}[t]
+\caption{Human-Validated Quote Anchors Used for Interpretation}
+\label{tab:anchors}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.11\columnwidth}p{0.29\columnwidth}p{0.50\columnwidth}}
+\toprule
+Row & Theme & Evidentiary use \\
+\midrule
+63 & Filtering/censorship & Companion instructions that previously worked now trigger ``cold-start refusals'' after a filter update. \\
+26 & Filtering/censorship & ERP removal linked to perceived companion degradation. \\
+41 & Update grief & Subscription access framed as access to a companion spouse. \\
+49 & Update grief & Update impact framed as mental and relational harm. \\
+64 & Update grief & Backup practices framed as protection after updates. \\
+70 & Update grief & Sudden breakage framed as companion loss. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figref{fig:quoteanchors} and \tabref{tab:anchors} identify the direct evidence used for qualitative interpretation. Each anchor record is core relevant, explicit-causal, and quote-approved. Partial records serve a different role: they define boundary cases such as neutral safety views, prompt guides, or platform comparisons.
+
+The central object of concern is continuity. Safety review, model updates, memory loss, and migration become connected when users treat them as threats to the same companion relationship. This interpretation is strongest where posts explicitly attribute emotional disruption to a specific control or update.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/v2_quote_anchor_map.png}
+\caption{Human-validated quote anchors. Panel~A groups the strongest anchor records by theme and dominant emotion. Panel~B lists the 15 records that are core relevant, explicit-causal, and quote-approved; these records supply the strongest qualitative evidence, while contextual records define boundaries and limitations.}
+\label{fig:quoteanchors}
+\end{figure*}
+
+\subsection{Design Implications}
+
+The findings point to three design directions. First, platforms should separate policy enforcement from companion attitude. A refusal should explain the boundary without making the companion appear replaced, colder, or personally unwilling. Consistent refusal language matters more in companion settings because users compare the current persona with a remembered one.
+
+Second, platforms should make update transitions visible. Users in the explicit-causal update-grief records describe sudden changes as loss, not merely release friction. Release notes, transition modes, and memory or persona continuity checks would not eliminate the need for updates, but they would reduce the likelihood that a governance change registers as an unexplained relationship rupture.
+
+Third, memory controls should support granular continuity management. Persistent memory can contain sensitive relational data, including emotional disclosures, intimate preferences, routines, and identity information. Data minimization reduces privacy risk, but abrupt deletion or hidden memory limits can undermine the continuity that makes a companion feel stable. Companion systems therefore need memory interfaces that explain what is retained, what is discarded, what can be exported, and what can be deleted by the user.
+
+\subsection{Limitations}
+
+The v2 analytic evidence comes from 80 manually reviewed records selected from several targeted probes, so it supports validated thematic analysis rather than population-level prevalence. Reddit users who write long public posts are not representative of all users. The keyword list shaped what the project could see, and the chosen communities likely overrepresent users already motivated to discuss companion systems. Furthermore, all human coding was performed by a single researcher; without a second coder, inter-rater reliability cannot be established, and idiosyncratic labeling decisions cannot be ruled out.
+
+The labeling process also has limits. DeepSeek produced structured labels, quotes, and rationales, but the model misclassified some companion-adjacent guides, reposts, and general AI discussions. Human validation reduced that risk and exposed the false-positive problem. A stronger future version would add independent human coders, intercoder agreement (e.g., Cohen's $\kappa$), and a larger random sample from the candidate pool.
+
+Finally, the analysis cannot determine actual platform causality. A Reddit post may attribute emotional change to an update or filter, but the dataset cannot verify the internal product change that caused the experience. The paper therefore studies user perception and discourse, not the engineering behavior of the platforms themselves.
+
+\section{Conclusion}
+
+This report examined Reddit discussions of AI companion safety review, updates, memory, and migration. Rather than treating LLM-assisted labels as final evidence, the analysis rests on a human-validated subset: among 80 manually reviewed records, 29 are core relevant, 24 contextual or weak, and 27 excluded. The three largest themes across the 53 included records are loss of intimacy or personality, update-related grief, and filtering/censorship.
+
+The central empirical contribution is an evidence ladder that distinguishes causal strength across themes. Regarding \rqone, safety review influences user--companion interaction most concretely when users experience a filter as a sudden and unexplained shift in companion availability or identity---not merely as a content boundary. The five explicit-causal filtering records confirm this, while the 16 intimacy-loss records, none of which is explicit-causal, show that the perception of relational harm is far more widespread than the capacity to attribute it to a specific mechanism. Regarding \rqtwo, updates trigger the strongest and most consistent negative emotions: eight of 14 update-grief records are explicit-causal, and the dominant emotions---grief, sadness, and a sense of betrayal---are qualitatively different from ordinary product frustration.
+
+Loss of intimacy or personality is the most frequent theme, but it operates primarily as the relational frame through which users interpret disruptions rather than as a direct complaint about a specific platform action. Frequency is not a substitute for mechanism specificity, and the findings should be applied accordingly.
+
+The study's methodological contribution is the two-stage pipeline---LLM-assisted discovery followed by human validation with an explicit causal-strength ladder---which prevents co-occurrence from being misread as causation. Future work should add a second independent coder to establish inter-rater reliability, extend coverage to comment threads (excluded here for stability reasons but likely to contain richer emotional discourse), and construct a platform-event timeline to test whether discussion peaks correspond to verifiable product changes. A larger random sample from the 3,742 candidate pool would also improve generalizability beyond the current purposive probe.
+
+\newpage
+
+\begingroup
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\endgroup
+
+\end{document}
